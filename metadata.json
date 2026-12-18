@@ -1,0 +1,6 @@
+{
+  "name": "LabInstrumen pH-02 — Analisis PCB & Rangkaian pH Meter Portable",
+  "description": "Eksplorasi interaktif PCB pH meter portable sisi atas dan bawah, rangkaian skematik komponen lengkap, serta simulasi cara kerja elektrokimia Nernst hingga tampilan LCD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
