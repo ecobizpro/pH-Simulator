@@ -34,8 +34,8 @@ export const PcbInspector: React.FC<PcbInspectorProps> = ({ onSelectGroup }) => 
   const renderPcbCanvas = (side: PcbSide) => {
     const isTop = side === 'top';
     const imgSrc = isTop
-      ? '/assets/aistudio/images__1__d27bf020.jpeg'
-      : '/assets/aistudio/images_a84f5ad8.jpeg';
+      ? `${import.meta.env.BASE_URL}assets/aistudio/images__1__d27bf020.jpeg`
+      : `${import.meta.env.BASE_URL}assets/aistudio/images_a84f5ad8.jpeg`;
     const sideTitle = isTop
       ? 'Sisi Atas PCB (Komponen Utama, Tombol & LCD)'
       : 'Sisi Bawah PCB (Op-Amp Impedansi Tinggi & Jalur Probe)';

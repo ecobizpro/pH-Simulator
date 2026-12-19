@@ -113,7 +113,7 @@ export function App() {
               <div className="h-full bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
                 <div className="relative flex-1 min-h-[240px] bg-slate-100">
                   <img
-                    src="/assets/aistudio/images__1__d27bf020.jpeg"
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/images__1__d27bf020.jpeg`}
                     alt="Foto teardown PCB pH meter portable sisi atas dengan probe kaca dan LCD"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover block"
@@ -200,17 +200,6 @@ export function App() {
       <footer className="border-t border-slate-200 bg-white mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex flex-wrap items-center gap-2 text-center sm:text-left">
-            <span className="font-medium text-slate-700">MST Wastewater Service</span>
-            <span aria-hidden="true">|</span>
-            <a
-              href="https://www.mediasarangtawon.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-700 hover:text-slate-900 underline underline-offset-2"
-            >
-              www.mediasarangtawon.com
-            </a>
-            <span aria-hidden="true">·</span>
             <span>
               Sumber Foto PCB:{' '}
               <a
