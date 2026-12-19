@@ -39,14 +39,14 @@ export const SchematicExplorer: React.FC<SchematicExplorerProps> = ({
     selectedGroup === 'all' || selectedGroup === group;
 
   return (
-    <section id="skematik" className="py-12 border-t border-slate-200">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+    <section id="skematik" className="py-8 sm:py-12 border-t border-slate-200 scroll-mt-4 md:scroll-mt-20">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-6 sm:mb-8">
         <div>
           <p className="text-xs font-mono uppercase tracking-wider text-blue-600 mb-2">
-            02. Arsitektur Elektronis & Skematik
+            02. Arsitektur Elektronis &amp; Skematik
           </p>
-          <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight text-balance">
-            Rangkaian Skematik Lengkap & Daftar Komponen (BOM)
+          <h2 className="text-xl sm:text-3xl font-semibold text-slate-900 tracking-tight text-balance">
+            Rangkaian Skematik Lengkap &amp; Daftar Komponen (BOM)
           </h2>
           <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl leading-relaxed">
             Diagram rangkaian lengkap dari probe kaca berimpedansi ratusan megaohm hingga penggerak
@@ -59,7 +59,7 @@ export const SchematicExplorer: React.FC<SchematicExplorerProps> = ({
             type="button"
             onClick={() => setAnimateSignal((prev) => !prev)}
             aria-pressed={animateSignal}
-            className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`px-3.5 py-2 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-lg border transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer w-full sm:w-auto ${
               animateSignal
                 ? 'bg-cyan-50 border-cyan-300 text-cyan-800'
                 : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
@@ -71,12 +71,12 @@ export const SchematicExplorer: React.FC<SchematicExplorerProps> = ({
         </div>
       </div>
 
-      {/* Block Filter Tabs */}
-      <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 border border-slate-200 rounded-lg mb-6 w-fit max-w-full overflow-x-auto">
+      {/* Block Filter Tabs: swipeable on mobile, compact segmented on desktop */}
+      <div className="flex items-center gap-1.5 p-1 bg-slate-100 border border-slate-200 rounded-lg mb-5 sm:mb-6 w-full sm:w-fit max-w-full overflow-x-auto no-scrollbar">
         <button
           type="button"
           onClick={() => setGroup('all')}
-          className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+          className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             selectedGroup === 'all'
               ? 'bg-white text-slate-900 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
@@ -89,7 +89,7 @@ export const SchematicExplorer: React.FC<SchematicExplorerProps> = ({
             key={block.id}
             type="button"
             onClick={() => setGroup(block.id)}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               selectedGroup === block.id
                 ? 'bg-white text-slate-900 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -101,18 +101,19 @@ export const SchematicExplorer: React.FC<SchematicExplorerProps> = ({
       </div>
 
       {/* Schematic Diagram + Selected Block Explanation */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div className="lg:col-span-8 bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col">
-          <div className="flex items-center justify-between gap-4 pb-3 mb-3 border-b border-slate-100">
-            <span className="text-xs font-mono text-slate-500">
-              SKEMATIK FUNGSIONAL pH-02 · SINGLE SUPPLY +3,0 V DC
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+        <div className="lg:col-span-8 bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 flex flex-col">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+            <span className="text-[11px] sm:text-xs font-mono text-slate-500">
+              SKEMATIK pH-02 · +3,0 V DC
             </span>
-            <span className="text-xs text-slate-500 hidden sm:inline">
-              Klik blok di diagram untuk inspeksi
+            <span className="text-[11px] sm:text-xs text-slate-500">
+              <span className="sm:hidden">Geser diagram ke kanan/kiri</span>
+              <span className="hidden sm:inline">Klik blok di diagram untuk inspeksi</span>
             </span>
           </div>
 
-          <div className="w-full overflow-x-auto">
+          <div className="w-full overflow-x-auto touch-pan-x pb-1">
             <svg
               viewBox="0 0 960 470"
               className="w-full min-w-[680px] h-auto select-none"
@@ -609,7 +610,7 @@ export const SchematicExplorer: React.FC<SchematicExplorerProps> = ({
         </div>
 
         {/* Selected Schematic Block Technical Summary */}
-        <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between">
+        <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 text-xs text-slate-500 mb-3">
               <Layers className="w-3.5 h-3.5 text-blue-600" />
@@ -618,13 +619,13 @@ export const SchematicExplorer: React.FC<SchematicExplorerProps> = ({
               <span className="font-mono">Blok Fungsional</span>
             </div>
 
-            <h3 className="text-lg font-semibold text-slate-900 leading-snug">
+            <h3 className="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
               {activeBlockInfo.title}
             </h3>
 
             <div className="mt-4 p-3 bg-slate-50 border border-slate-200 rounded-lg">
               <div className="text-xs text-slate-500 mb-1">Rentang Sinyal Kerja</div>
-              <div className="text-xs sm:text-sm font-mono text-slate-900 tabular-nums">
+              <div className="text-xs sm:text-sm font-mono text-slate-900 tabular-nums break-words">
                 {activeBlockInfo.signalRange}
               </div>
             </div>
@@ -634,9 +635,9 @@ export const SchematicExplorer: React.FC<SchematicExplorerProps> = ({
             </p>
 
             {activeBlockInfo.keyFormula && (
-              <div className="mt-4 p-3 bg-cyan-50/70 border border-cyan-200 rounded-lg">
+              <div className="mt-4 p-3 bg-cyan-50/70 border border-cyan-200 rounded-lg overflow-x-auto">
                 <div className="text-xs font-medium text-cyan-900 mb-1">Persamaan Kunci</div>
-                <div className="text-xs sm:text-sm font-mono text-cyan-950">
+                <div className="text-xs sm:text-sm font-mono text-cyan-950 whitespace-nowrap sm:whitespace-normal">
                   {activeBlockInfo.keyFormula}
                 </div>
               </div>
@@ -658,9 +659,12 @@ export const SchematicExplorer: React.FC<SchematicExplorerProps> = ({
         </div>
       </div>
 
-      {/* Complete BOM Table */}
-      <div id="daftar-komponen" className="mt-10 bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* Complete BOM Table (stacked cards on mobile, full table on md+) */}
+      <div
+        id="daftar-komponen"
+        className="mt-8 sm:mt-10 bg-white border border-slate-200 rounded-xl overflow-hidden scroll-mt-4 md:scroll-mt-20"
+      >
+        <div className="px-4 sm:px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 className="text-base font-semibold text-slate-900">
               Daftar Komponen Lengkap (Bill of Materials)
@@ -675,7 +679,33 @@ export const SchematicExplorer: React.FC<SchematicExplorerProps> = ({
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Stacked Cards */}
+        <div className="md:hidden divide-y divide-slate-100">
+          {filteredBom.map((item) => (
+            <div key={item.designator} className="p-4 space-y-2">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="font-mono text-xs font-semibold text-blue-700 mr-2">
+                    {item.designator}
+                  </span>
+                  <span className="text-sm font-semibold text-slate-900">{item.name}</span>
+                </div>
+                <span className="font-mono text-xs font-medium text-slate-600 whitespace-nowrap shrink-0 tabular-nums">
+                  Qty {item.qty}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-slate-600">
+                <span>{item.valueOrPart}</span>
+                <span aria-hidden="true">·</span>
+                <span>{item.packageType}</span>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">{item.role}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Tablet & Desktop Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">

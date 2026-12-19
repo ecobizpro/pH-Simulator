@@ -110,14 +110,14 @@ export const WorkingPrincipleSimulator: React.FC = () => {
   const ohIonCount = Math.max(2, Math.min(12, Math.round(ph)));
 
   return (
-    <section id="cara-kerja" className="py-12 border-t border-slate-200">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+    <section id="cara-kerja" className="py-8 sm:py-12 border-t border-slate-200 scroll-mt-4 md:scroll-mt-20">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-6 sm:mb-8">
         <div>
           <p className="text-xs font-mono uppercase tracking-wider text-blue-600 mb-2">
-            03. Prinsip Elektrokimia & Pemrosesan Sinyal
+            03. Prinsip Elektrokimia &amp; Pemrosesan Sinyal
           </p>
-          <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight text-balance">
-            Cara Kerja & Simulator Persamaan Nernst
+          <h2 className="text-xl sm:text-3xl font-semibold text-slate-900 tracking-tight text-balance">
+            Cara Kerja &amp; Simulator Persamaan Nernst
           </h2>
           <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl leading-relaxed">
             Ubah nilai pH, suhu larutan, dan status kompensasi ATC untuk mengamati bagaimana
@@ -125,11 +125,11 @@ export const WorkingPrincipleSimulator: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
           <button
             type="button"
             onClick={handleInjectDrift}
-            className="px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="flex-1 sm:flex-initial px-3 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             Simulasikan Drift Probe
           </button>
@@ -143,7 +143,7 @@ export const WorkingPrincipleSimulator: React.FC = () => {
               setProbeOffsetMv(0);
               setCalMessage(null);
             }}
-            className="px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-3 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset
@@ -152,16 +152,16 @@ export const WorkingPrincipleSimulator: React.FC = () => {
       </div>
 
       {/* Main Two-Zone Interactive Simulator */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
         {/* LEFT STAGE (7 cols): Interactive Beaker Probe + LCD Meter + Nernst Curve */}
-        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-6">
+        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-5 sm:gap-6">
           {/* Top Row: Probe in Beaker + Physical LCD Meter Mockup */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-center">
             {/* Beaker + Glass Probe Cross-Section */}
-            <div className="md:col-span-6 bg-slate-50 border border-slate-200 rounded-lg p-4">
-              <div className="flex items-center justify-between text-xs mb-2">
+            <div className="md:col-span-6 bg-slate-50 border border-slate-200 rounded-lg p-3.5 sm:p-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs mb-2">
                 <span className="font-medium text-slate-700">Sel Elektrokimia Probe</span>
-                <span className={`font-mono font-semibold ${phClassification.textClass}`}>
+                <span className={`font-mono font-semibold text-[11px] sm:text-xs ${phClassification.textClass}`}>
                   {phClassification.label}
                 </span>
               </div>
@@ -292,8 +292,8 @@ export const WorkingPrincipleSimulator: React.FC = () => {
             </div>
 
             {/* Interactive Physical LCD Unit Preview */}
-            <div className="md:col-span-6 flex flex-col justify-between bg-slate-900 text-slate-100 rounded-xl p-5 border border-slate-800">
-              <div className="flex items-center justify-between text-xs text-slate-400 mb-3">
+            <div className="md:col-span-6 flex flex-col justify-between bg-slate-900 text-slate-100 rounded-xl p-4 sm:p-5 border border-slate-800">
+              <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-400 mb-3">
                 <span className="font-mono">UNIT DISPLAY pH-02</span>
                 <span className="font-mono">
                   {powerOn ? (atcEnabled ? 'ATC AKTIF' : 'ATC NONAKTIF') : 'DAYA MATI'}
@@ -302,7 +302,7 @@ export const WorkingPrincipleSimulator: React.FC = () => {
 
               {/* LCD Glass */}
               <div
-                className={`rounded-lg p-4 border transition-colors duration-200 ${
+                className={`rounded-lg p-3.5 sm:p-4 border transition-colors duration-200 ${
                   !powerOn
                     ? 'bg-slate-800 border-slate-700 text-slate-700'
                     : backlightOn
@@ -316,7 +316,7 @@ export const WorkingPrincipleSimulator: React.FC = () => {
                 </div>
 
                 <div className="my-2 flex items-baseline justify-end gap-2">
-                  <span className="text-4xl font-mono font-bold tracking-tight tabular-nums">
+                  <span className="text-3xl sm:text-4xl font-mono font-bold tracking-tight tabular-nums">
                     {powerOn ? calc.measuredPh.toFixed(2) : '    '}
                   </span>
                   <span className="text-sm font-mono font-semibold">pH</span>
@@ -335,7 +335,7 @@ export const WorkingPrincipleSimulator: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setPowerOn((p) => !p)}
-                  className={`py-2 px-2 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`py-2.5 px-2 min-h-[44px] rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                     powerOn
                       ? 'bg-slate-800 text-white hover:bg-slate-700 border border-slate-600'
                       : 'bg-rose-600 text-white hover:bg-rose-500'
@@ -348,7 +348,7 @@ export const WorkingPrincipleSimulator: React.FC = () => {
                   type="button"
                   onClick={handleCalibrate}
                   disabled={!powerOn}
-                  className="py-2 px-2 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-500 disabled:opacity-40 transition-colors cursor-pointer whitespace-nowrap"
+                  className="py-2.5 px-2 min-h-[44px] rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-500 disabled:opacity-40 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   CAL
                 </button>
@@ -356,7 +356,7 @@ export const WorkingPrincipleSimulator: React.FC = () => {
                   type="button"
                   onClick={() => setBacklightOn((b) => !b)}
                   disabled={!powerOn}
-                  className={`py-2 px-2 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap disabled:opacity-40 ${
+                  className={`py-2.5 px-2 min-h-[44px] rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap disabled:opacity-40 ${
                     backlightOn
                       ? 'bg-emerald-700 text-white hover:bg-emerald-600'
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
@@ -519,19 +519,19 @@ export const WorkingPrincipleSimulator: React.FC = () => {
         </div>
 
         {/* RIGHT CONTROL DECK (5 cols): Sliders, Presets, ATC, Live Signal Telemetry */}
-        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between gap-6">
+        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-4 sm:p-6 flex flex-col justify-between gap-5 sm:gap-6">
           <div className="space-y-5">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <Sliders className="w-3.5 h-3.5 text-blue-600" />
               Parameter Sampel Uji
             </div>
 
-            {/* Solution Presets */}
+            {/* Solution Presets: swipeable rail on mobile, wrapped on desktop */}
             <div>
               <label className="block text-xs font-medium text-slate-600 mb-2">
                 Pilih Larutan Sampel Cepat
               </label>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex overflow-x-auto pb-1 gap-1.5 sm:flex-wrap sm:overflow-visible sm:pb-0 no-scrollbar">
                 {SOLUTION_PRESETS.map((preset) => {
                   const isMatch =
                     Math.abs(ph - preset.ph) < 0.05 && Math.abs(tempC - preset.tempC) < 0.5;
@@ -543,7 +543,7 @@ export const WorkingPrincipleSimulator: React.FC = () => {
                         setPh(preset.ph);
                         setTempC(preset.tempC);
                       }}
-                      className={`px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`px-3 py-2 sm:px-2.5 sm:py-1.5 min-h-[38px] sm:min-h-0 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         isMatch
                           ? 'bg-slate-900 text-white'
                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -611,7 +611,7 @@ export const WorkingPrincipleSimulator: React.FC = () => {
             </div>
 
             {/* ATC Toggle */}
-            <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between gap-4">
+            <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
               <div>
                 <div className="text-sm font-medium text-slate-900">
                   Kompensasi Suhu Otomatis (ATC)
@@ -625,7 +625,7 @@ export const WorkingPrincipleSimulator: React.FC = () => {
                 role="switch"
                 aria-checked={atcEnabled}
                 onClick={() => setAtcEnabled((prev) => !prev)}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`w-full sm:w-auto px-3.5 py-2.5 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   atcEnabled
                     ? 'bg-emerald-600 text-white hover:bg-emerald-700'
                     : 'bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200'
@@ -641,39 +641,39 @@ export const WorkingPrincipleSimulator: React.FC = () => {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
               Rantai Pengolahan Sinyal Real-Time
             </h3>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="p-2.5 sm:p-3 bg-slate-50 border border-slate-200 rounded-lg">
                 <div className="text-[11px] text-slate-500">1. Output Probe Kaca</div>
-                <div className="text-base font-mono font-semibold text-slate-900 tabular-nums mt-0.5">
+                <div className="text-sm sm:text-base font-mono font-semibold text-slate-900 tabular-nums mt-0.5">
                   {calc.rawCellMv >= 0 ? '+' : ''}
                   {calc.rawCellMv.toFixed(1)}{' '}
-                  <span className="text-xs font-normal text-slate-500">mV</span>
+                  <span className="text-[11px] sm:text-xs font-normal text-slate-500">mV</span>
                 </div>
               </div>
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+              <div className="p-2.5 sm:p-3 bg-slate-50 border border-slate-200 rounded-lg">
                 <div className="text-[11px] text-slate-500">2. Output Op-Amp (+1,5V)</div>
-                <div className="text-base font-mono font-semibold text-slate-900 tabular-nums mt-0.5">
+                <div className="text-sm sm:text-base font-mono font-semibold text-slate-900 tabular-nums mt-0.5">
                   {calc.opAmpOutV.toFixed(3)}{' '}
-                  <span className="text-xs font-normal text-slate-500">V</span>
+                  <span className="text-[11px] sm:text-xs font-normal text-slate-500">V</span>
                 </div>
               </div>
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+              <div className="p-2.5 sm:p-3 bg-slate-50 border border-slate-200 rounded-lg">
                 <div className="text-[11px] text-slate-500">3. Cacah ADC (12-bit)</div>
-                <div className="text-base font-mono font-semibold text-slate-900 tabular-nums mt-0.5">
+                <div className="text-sm sm:text-base font-mono font-semibold text-slate-900 tabular-nums mt-0.5">
                   {calc.adcCount}{' '}
-                  <span className="text-xs font-normal text-slate-500">/ 4095</span>
+                  <span className="text-[11px] sm:text-xs font-normal text-slate-500">/ 4095</span>
                 </div>
               </div>
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+              <div className="p-2.5 sm:p-3 bg-slate-50 border border-slate-200 rounded-lg">
                 <div className="text-[11px] text-slate-500">4. Deviasi / Galat LCD</div>
                 <div
-                  className={`text-base font-mono font-semibold tabular-nums mt-0.5 ${
+                  className={`text-sm sm:text-base font-mono font-semibold tabular-nums mt-0.5 ${
                     Math.abs(calc.errorPh) > 0.05 ? 'text-amber-700' : 'text-emerald-700'
                   }`}
                 >
                   {calc.errorPh >= 0 ? '+' : ''}
                   {calc.errorPh.toFixed(2)}{' '}
-                  <span className="text-xs font-normal text-slate-500">pH</span>
+                  <span className="text-[11px] sm:text-xs font-normal text-slate-500">pH</span>
                 </div>
               </div>
             </div>
@@ -682,10 +682,10 @@ export const WorkingPrincipleSimulator: React.FC = () => {
       </div>
 
       {/* 5-Stage Signal Chain Step-by-Step Guide */}
-      <div className="mt-10 bg-white border border-slate-200 rounded-xl p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+      <div className="mt-8 sm:mt-10 bg-white border border-slate-200 rounded-xl p-4 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 pb-4 sm:pb-5 border-b border-slate-200">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-base sm:text-lg font-semibold text-slate-900">
               Alur Kerja Lengkap dari Ion Larutan ke Layar LCD (5 Tahap)
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -697,8 +697,8 @@ export const WorkingPrincipleSimulator: React.FC = () => {
           </span>
         </div>
 
-        {/* Stepper Selector Buttons */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-5">
+        {/* Stepper Selector Buttons: swipeable horizontal strip on mobile, 5-col grid on sm+ */}
+        <div className="flex overflow-x-auto gap-2 pb-1 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0 mt-4 sm:mt-5 no-scrollbar">
           {WORKING_STAGES.map((stage) => {
             const isCurrent = stage.step === activeStage;
             return (
@@ -706,7 +706,7 @@ export const WorkingPrincipleSimulator: React.FC = () => {
                 key={stage.step}
                 type="button"
                 onClick={() => setActiveStage(stage.step)}
-                className={`text-left p-3 rounded-lg border transition-colors cursor-pointer ${
+                className={`min-w-[145px] sm:min-w-0 shrink-0 text-left p-3 rounded-lg border transition-colors cursor-pointer ${
                   isCurrent
                     ? 'bg-slate-900 text-white border-slate-900'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
